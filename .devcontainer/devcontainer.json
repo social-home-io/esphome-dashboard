@@ -34,8 +34,15 @@
 		// SDL host panel and headless browser draw on Xvfb :99.
 		"DISPLAY": ":99",
 		"PUPPETEER_EXECUTABLE_PATH": "/usr/bin/chromium",
-		"CHROME_PATH": "/usr/bin/chromium"
+		"CHROME_PATH": "/usr/bin/chromium",
+		// Claude Code config on the volume below (survives a rebuild).
+		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
 	},
+	// Claude Code config (login, settings, memory) on a named volume per
+	// dev container; ownership fixed in post-create.sh.
+	"mounts": [
+		"source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+	],
 	// Claude Code lives in the remote user's ~/.local/bin (post-create.sh).
 	"remoteEnv": {
 		"PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
