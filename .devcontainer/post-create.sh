@@ -31,6 +31,12 @@ uv pip install --refresh -r .github/esphome-requirements.txt yamllint
 # --test-dir build/tests` from then on.
 cmake -S tests/cpp -B build/tests -DCMAKE_BUILD_TYPE=Debug >/dev/null
 
+# Claude Code's config (login, settings, plans, per-project memory) lives
+# on a named volume (devcontainer.json "mounts", CLAUDE_CONFIG_DIR) so it
+# survives a rebuild. Docker creates a new volume owned by root; hand it to
+# this user once.
+[ -w "$HOME/.claude" ] || sudo chown -R "$(id -u):$(id -g)" "$HOME/.claude"
+
 # Claude Code for this user (not root) with Anthropic's native installer
 # (https://code.claude.com/docs/en/setup): ~/.local/bin, auto-updates
 # without sudo. The installer leaves rc files alone, so add ~/.local/bin to
